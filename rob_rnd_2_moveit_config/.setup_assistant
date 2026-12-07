@@ -1,0 +1,15 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: rob_rnd_2_description
+    relative_path: urdf/rob_rnd_2.urdf.xacro
+  srdf:
+    relative_path: config/rob_rnd_2.srdf
+  package_settings:
+    author_name: Bilal Nazeer
+    author_email: noreply@example.com
+  control_xacro:
+    command:
+      - position
+    state:
+      - position
+      - velocity

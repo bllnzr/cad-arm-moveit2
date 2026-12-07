@@ -1,0 +1,238 @@
+<?xml version="1.0" ?>
+<!--
+  rob_rnd_2: custom 6-DOF arm with a sliding claw, exported from Fusion 360 with fusion2urdf.
+  Joint names cleaned up for ROS 2 (no spaces):
+    "Revolute 23" -> joint_3, "Revolute 25" -> joint_4, "Slider 22" -> claw_joint
+  Added: fixed `tcp` frame between the claw jaws (IK target for MoveIt).
+-->
+<robot name="rob_rnd_2" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<xacro:include filename="$(find rob_rnd_2_description)/urdf/materials.xacro" />
+<link name="base_link">
+  <inertial>
+    <origin xyz="0.03577305830465925 0.265925456082341 -0.022183043286422118" rpy="0 0 0"/>
+    <mass value="609.9025827698913"/>
+    <inertia ixx="35.907393" iyy="42.197078" izz="23.380253" ixy="0.0" iyz="0.0" ixz="-8.056314"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://rob_rnd_2_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://rob_rnd_2_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="l_1">
+  <inertial>
+    <origin xyz="0.050000226570124706 0.13542470103964516 3.1734753608292365e-07" rpy="0 0 0"/>
+    <mass value="39.95249555966269"/>
+    <inertia ixx="0.319925" iyy="0.151232" izz="0.269337" ixy="-0.0" iyz="-0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.446854 -0.265925 -0.31722" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://rob_rnd_2_description/meshes/l_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.446854 -0.265925 -0.31722" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://rob_rnd_2_description/meshes/l_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="l__2__1">
+  <inertial>
+    <origin xyz="2.265701246617624e-07 0.04878889608587911 0.01306985829868701" rpy="0 0 0"/>
+    <mass value="19.292608401740644"/>
+    <inertia ixx="0.113451" iyy="0.114411" izz="0.03336" ixy="-0.0" iyz="0.002042" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.496854 -0.515925 -0.31722" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://rob_rnd_2_description/meshes/l__2__1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.496854 -0.515925 -0.31722" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://rob_rnd_2_description/meshes/l__2__1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="l__4__1">
+  <inertial>
+    <origin xyz="-4.974121746159632e-07 0.01250046647973857 3.173475465190201e-07" rpy="0 0 0"/>
+    <mass value="1.4718749999999998"/>
+    <inertia ixx="0.000518" iyy="0.002358" izz="0.001993" ixy="-0.0" iyz="-0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.495652 -1.432921 -0.35472" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://rob_rnd_2_description/meshes/l__4__1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.495652 -1.432921 -0.35472" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://rob_rnd_2_description/meshes/l__4__1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="l__5__1">
+  <inertial>
+    <origin xyz="0.060160534291964385 0.22931981902939458 -0.0006969982884138526" rpy="0 0 0"/>
+    <mass value="12.302043389244128"/>
+    <inertia ixx="0.286212" iyy="0.035199" izz="0.315663" ixy="-0.041925" iyz="-0.000362" ixz="-0.000234"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.433152 -1.445421 -0.35472" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://rob_rnd_2_description/meshes/l__5__1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.433152 -1.445421 -0.35472" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://rob_rnd_2_description/meshes/l__5__1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="claw_1">
+  <inertial>
+    <origin xyz="0.017230525758584636 0.07944994783101089 0.025000218267259122" rpy="0 0 0"/>
+    <mass value="1.9403108068733852"/>
+    <inertia ixx="0.003848" iyy="0.002165" izz="0.005204" ixy="0.000724" iyz="0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.595003 -1.832921 -0.323674" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://rob_rnd_2_description/meshes/claw_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.595003 -1.832921 -0.323674" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://rob_rnd_2_description/meshes/claw_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="l__3__1">
+  <inertial>
+    <origin xyz="-0.0001690265903984134 0.2680189573164333 -0.061309417508029485" rpy="0 0 0"/>
+    <mass value="45.289295528523006"/>
+    <inertia ixx="1.119114" iyy="0.171567" izz="1.16805" ixy="0.000217" iyz="0.148977" ixz="-5.8e-05"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.496854 -0.565925 -0.44722" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://rob_rnd_2_description/meshes/l__3__1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.496854 -0.565925 -0.44722" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://rob_rnd_2_description/meshes/l__3__1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="l__1__1">
+  <inertial>
+    <origin xyz="0.06897957094580132 0.2144426777045214 0.007205520197231752" rpy="0 0 0"/>
+    <mass value="24.066107766850816"/>
+    <inertia ixx="0.323777" iyy="0.030496" izz="0.325172" ixy="-2.3e-05" iyz="-0.001397" ixz="-1e-06"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.426667 -1.022921 -0.34722" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://rob_rnd_2_description/meshes/l__1__1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.426667 -1.022921 -0.34722" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://rob_rnd_2_description/meshes/l__1__1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<joint name="joint_1" type="continuous">
+  <origin xyz="0.446854 0.265925 0.31722" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="l_1"/>
+  <axis xyz="1.0 0.0 0.0"/>
+</joint>
+
+<joint name="joint_2" type="continuous">
+  <origin xyz="0.05 0.25 0.0" rpy="0 0 0"/>
+  <parent link="l_1"/>
+  <child link="l__2__1"/>
+  <axis xyz="-0.0 1.0 0.0"/>
+</joint>
+
+<joint name="joint_5" type="continuous">
+  <origin xyz="0.068985 0.41 0.0075" rpy="0 0 0"/>
+  <parent link="l__1__1"/>
+  <child link="l__4__1"/>
+  <axis xyz="0.0 1.0 0.0"/>
+</joint>
+
+<joint name="joint_6" type="continuous">
+  <origin xyz="-0.0625 0.0125 0.0" rpy="0 0 0"/>
+  <parent link="l__4__1"/>
+  <child link="l__5__1"/>
+  <axis xyz="-1.0 0.0 0.0"/>
+</joint>
+
+<joint name="claw_joint" type="prismatic">
+  <origin xyz="0.161851 0.3875 -0.031046" rpy="0 0 0"/>
+  <parent link="l__5__1"/>
+  <child link="claw_1"/>
+  <axis xyz="1.0 -0.0 0.0"/>
+  <limit upper="0.03" lower="-0.025" effort="100" velocity="0.05"/>  <!-- +0.03 open (59 mm gap), -0.025 closed (4 mm) -->
+</joint>
+
+<joint name="joint_3" type="continuous">
+  <origin xyz="0.0 0.05 0.13" rpy="0 0 0"/>
+  <parent link="l__2__1"/>
+  <child link="l__3__1"/>
+  <axis xyz="0.0 -0.0 1.0"/>
+</joint>
+
+<joint name="joint_4" type="continuous">
+  <origin xyz="-0.070187 0.456996 -0.1" rpy="0 0 0"/>
+  <parent link="l__3__1"/>
+  <child link="l__1__1"/>
+  <axis xyz="-1.0 0.0 0.0"/>
+</joint>
+
+<!-- Tool centre point: midway between the jaws, 10 mm behind the fingertips.
+     +y of this frame is the approach direction. -->
+<link name="tcp"/>
+<joint name="tcp_joint" type="fixed">
+  <origin xyz="0.099 0.495 -0.003" rpy="0 0 0"/>
+  <parent link="l__5__1"/>
+  <child link="tcp"/>
+</joint>
+
+</robot>

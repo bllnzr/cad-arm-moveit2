@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Semantic description of rob_rnd_2 for MoveIt 2. -->
+<robot name="rob_rnd_2">
+    <!-- 6-DOF arm, planned and solved (IK) to the tool centre point between the jaws -->
+    <group name="arm">
+        <chain base_link="base_link" tip_link="tcp"/>
+    </group>
+    <!-- Sliding claw: one prismatic joint, kept out of the IK chain -->
+    <group name="claw">
+        <link name="claw_1"/>
+        <joint name="claw_joint"/>
+    </group>
+
+    <group_state name="home" group="arm">
+        <joint name="joint_1" value="0"/>
+        <joint name="joint_2" value="0"/>
+        <joint name="joint_3" value="0"/>
+        <joint name="joint_4" value="0"/>
+        <joint name="joint_5" value="0"/>
+        <joint name="joint_6" value="0"/>
+    </group_state>
+    <!-- "pick" pose from the original MoveIt Setup Assistant session -->
+    <group_state name="pick" group="arm">
+        <joint name="joint_1" value="1.0833"/>
+        <joint name="joint_2" value="0"/>
+        <joint name="joint_3" value="0"/>
+        <joint name="joint_4" value="1.8777"/>
+        <joint name="joint_5" value="0"/>
+        <joint name="joint_6" value="0.7583"/>
+    </group_state>
+    <group_state name="open" group="claw">
+        <joint name="claw_joint" value="0.03"/>
+    </group_state>
+    <group_state name="closed" group="claw">
+        <joint name="claw_joint" value="-0.025"/>
+    </group_state>
+
+    <end_effector name="claw" parent_link="tcp" group="claw" parent_group="arm"/>
+
+    <virtual_joint name="virtual_joint" type="fixed" parent_frame="world" child_link="base_link"/>
+
+    <!-- Self-collision matrix: 20,000 random samples with FCL on the CAD meshes
+         (tools/collision_matrix.py). Identical to the original Setup Assistant result. -->
+    <disable_collisions link1="base_link" link2="l_1" reason="Adjacent"/>
+    <disable_collisions link1="base_link" link2="l__2__1" reason="Never"/>
+    <disable_collisions link1="claw_1" link2="l__4__1" reason="Never"/>
+    <disable_collisions link1="claw_1" link2="l__5__1" reason="Adjacent"/>
+    <disable_collisions link1="l_1" link2="l__2__1" reason="Adjacent"/>
+    <disable_collisions link1="l__1__1" link2="l__3__1" reason="Adjacent"/>
+    <disable_collisions link1="l__1__1" link2="l__4__1" reason="Adjacent"/>
+    <disable_collisions link1="l__2__1" link2="l__3__1" reason="Adjacent"/>
+    <disable_collisions link1="l__4__1" link2="l__5__1" reason="Adjacent"/>
+</robot>

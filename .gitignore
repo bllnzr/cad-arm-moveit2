@@ -1,0 +1,14 @@
+# colcon
+build/
+install/
+log/
+# Python
+__pycache__/
+*.pyc
+.venv/
+# generated
+*.urdf
+!rob_rnd_2_description/urdf/*.urdf.xacro
+frames/
+demo.json
+.DS_Store

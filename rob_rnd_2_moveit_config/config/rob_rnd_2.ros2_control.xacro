@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <!-- Position-controlled joints on mock hardware (ros2_control mock_components). -->
+    <xacro:macro name="rob_rnd_2_ros2_control" params="name initial_positions_file">
+        <xacro:property name="initial_positions" value="${xacro.load_yaml(initial_positions_file)['initial_positions']}"/>
+        <xacro:macro name="pos_joint" params="joint">
+            <joint name="${joint}">
+                <command_interface name="position"/>
+                <state_interface name="position">
+                    <param name="initial_value">${initial_positions[joint]}</param>
+                </state_interface>
+                <state_interface name="velocity"/>
+            </joint>
+        </xacro:macro>
+        <ros2_control name="${name}" type="system">
+            <hardware>
+                <plugin>mock_components/GenericSystem</plugin>
+            </hardware>
+            <xacro:pos_joint joint="joint_1"/>
+            <xacro:pos_joint joint="joint_2"/>
+            <xacro:pos_joint joint="joint_3"/>
+            <xacro:pos_joint joint="joint_4"/>
+            <xacro:pos_joint joint="joint_5"/>
+            <xacro:pos_joint joint="joint_6"/>
+            <xacro:pos_joint joint="claw_joint"/>
+        </ros2_control>
+    </xacro:macro>
+</robot>

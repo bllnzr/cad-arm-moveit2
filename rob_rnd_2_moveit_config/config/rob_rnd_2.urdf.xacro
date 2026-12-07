@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="rob_rnd_2">
+    <xacro:arg name="initial_positions_file" default="initial_positions.yaml"/>
+
+    <xacro:include filename="$(find rob_rnd_2_description)/urdf/rob_rnd_2.urdf.xacro"/>
+    <xacro:include filename="rob_rnd_2.ros2_control.xacro"/>
+
+    <xacro:rob_rnd_2_ros2_control name="MockSystem" initial_positions_file="$(arg initial_positions_file)"/>
+</robot>

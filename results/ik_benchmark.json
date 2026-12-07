@@ -1,0 +1,23 @@
+{
+  "collision_free_fraction": 0.20755500207555003,
+  "ik": {
+    "requests": 1000,
+    "solved": 975,
+    "success_rate": 0.975,
+    "time_ms_median": 3.457310999976926,
+    "time_ms_p95": 32.41517034999785,
+    "pos_err_mm_max": 0.009829992105450751,
+    "rot_err_deg_max": 0.0005710335325162865,
+    "timeout_s": 0.1
+  },
+  "planning": {
+    "queries": 200,
+    "planner": "RRTConnect",
+    "success_rate": 1.0,
+    "time_s_median": 0.020658998999920186,
+    "time_s_p95": 0.030769961799961713,
+    "allowed_time_s": 5.0
+  },
+  "solver": "kdl_kinematics_plugin/KDLKinematicsPlugin",
+  "seed": 0
+}
