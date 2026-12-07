@@ -7,6 +7,11 @@
 </p>
 
 <p align="center">
+  <img src="docs/img/rviz_demo.gif" width="560" alt="MoveIt Motion Planning in RViz: dragging the interactive IK marker moves the orange goal arm, then the plan is executed">
+  <br><sub>Interactive IK in RViz: drag the target, MoveIt solves the goal pose (orange), then plans and executes.</sub>
+</p>
+
+<p align="center">
   <img alt="ROS 2 Humble" src="https://img.shields.io/badge/ROS%202-Humble-22314E">
   <img alt="MoveIt 2" src="https://img.shields.io/badge/MoveIt%202-2.5-1f6feb">
   <img alt="ros2_control" src="https://img.shields.io/badge/ros2__control-mock%20hardware-1f6feb">
